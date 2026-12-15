@@ -5,16 +5,21 @@ actions:
 {% if tests_count %}
 - test:
     timeout:
-      minutes: 40
+      minutes: 60
     definitions:
     {% for test in node.tests %}
     - repository: "{{test.repository}}"
       from: "{{test.from}}"
       path: {{test.path}}
       name: "{{test.name}}"
+      revision: "{{test.revision}}"
     {% endfor %}
 {% endif %}
 device_type: {{ platform_config.name }}
+{% if tag %}
+tags:
+- {{ tag }}
+{% endif %}
 job_name: "[{{ instanceid|default('AKS')}}] {{ node.id }} {{ node.name }} {{ node.data.kernel_revision.describe }}"
 priority: high
 timeouts:
@@ -24,7 +29,7 @@ timeouts:
     power-off:
       seconds: 30
   job:
-    minutes: 50
+    minutes: 70
   queue:
     days: 2
 visibility: public

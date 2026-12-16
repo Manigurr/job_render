@@ -1,7 +1,7 @@
 - deploy:
     images:
       image:
-{% if node.artifacts.flash_image and node.artifacts.flash_image.startswith('https://qli-prod-artifacts.qualcomm.com/qli-prd-kernel-gh-artifacts/') %}
+{% if node.artifacts.flash_image and node.artifacts.flash_image.startswith('https://qli-stg-artifacts.qualcomm.com/qli-stg-video-gh-artifacts/qualcomm-linux-stg/') %}
         headers:
           QLIAuthorization: QLI_S3_TOKEN
 {% endif %}
